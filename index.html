@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPORTSBLUE - Portal Berita Olahraga Terpercaya</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <div class="header-inner">
+            <div class="nav-left">
+                <button onclick="switchPage('home')" class="logo-btn">
+                    <span class="logo-badge">SPORTS</span>BLUE
+                </button>
+                <nav class="desktop-nav">
+                    <button onclick="switchPage('home')"      id="nav-home"      class="nav-btn active">Beranda</button>
+                    <button onclick="switchPage('bola')"      id="nav-bola"      class="nav-btn">Bola</button>
+                    <button onclick="switchPage('basket')"    id="nav-basket"    class="nav-btn">Basket</button>
+                    <button onclick="switchPage('badminton')" id="nav-badminton" class="nav-btn">Badminton</button>
+                    <button onclick="switchPage('balap')"     id="nav-balap"     class="nav-btn">Balap</button>
+                    <button onclick="switchPage('lainnya')"   id="nav-lainnya"   class="nav-btn">Lainnya</button>
+                    <button onclick="switchPage('opini')"     id="nav-opini"     class="nav-btn">Opini</button>
+                    <button onclick="switchPage('tentang')"   id="nav-tentang"   class="nav-btn">Tentang</button>
+                </nav>
+            </div>
+
+            <div class="header-controls">
+                <button onclick="toggleTheme()" class="theme-btn" title="Ganti Tema">
+                    <svg id="theme-moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    <svg id="theme-sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                </button>
+
+                <button onclick="toggleMobileMenu()" class="hamburger-btn">
+                    <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="mobile-search-wrap">
+            <svg class="mobile-search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="global-search-mobile" oninput="liveSearchMobile()" placeholder="Cari berita...">
+        </div>
+        <button onclick="switchPage('home');toggleMobileMenu()"      class="mobile-nav-btn active">Beranda</button>
+        <button onclick="switchPage('bola');toggleMobileMenu()"      class="mobile-nav-btn">Sepak Bola</button>
+        <button onclick="switchPage('basket');toggleMobileMenu()"    class="mobile-nav-btn">Basket</button>
+        <button onclick="switchPage('badminton');toggleMobileMenu()" class="mobile-nav-btn">Bulu Tangkis</button>
+        <button onclick="switchPage('balap');toggleMobileMenu()"     class="mobile-nav-btn">Balap</button>
+        <button onclick="switchPage('lainnya');toggleMobileMenu()"   class="mobile-nav-btn">Olahraga Lain</button>
+        <button onclick="switchPage('opini');toggleMobileMenu()"     class="mobile-nav-btn">Opini</button>
+        <button onclick="switchPage('tentang');toggleMobileMenu()"   class="mobile-nav-btn">Tentang Kami</button>
+    </div>
+</header>
+
+<main class="main-content">
+        <section id="page-detail" class="page-section fade-in">
+
+            <button id="detail-back-btn" onclick="closeDetail()" class="back-btn">
+                <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                <span id="back-btn-text">Kembali</span>
+            </button>
+
+            <div class="detail-hero">
+                <img id="detail-hero-img" src="" alt="Hero Berita">
+                <div class="detail-hero-overlay"></div>
+                <div id="detail-hero-badge" class="detail-hero-badge">Basket • NBA</div>
+                <div id="detail-hero-label" class="detail-hero-label">NBA Playoffs 2026</div>
+            </div>
+
+            <div class="detail-wrapper">
+
+                <article class="detail-article">
+                    <span id="detail-tag" class="detail-tag">Basket • NBA Playoffs 2026</span>
+                    <h1 id="detail-title" class="detail-title">Judul Berita</h1>
+
+                    <div class="detail-meta">
+                        <span class="detail-meta-item">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            Oleh: <strong id="detail-meta-author">-</strong>
+                        </span>
+                        <span class="detail-meta-item">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <span id="detail-meta-date">-</span>
+                        </span>
+                        <span class="detail-meta-item">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <span id="detail-meta-read">-</span>
+                        </span>
+                    </div>
+
+                    <p id="detail-lead" class="detail-lead"></p>
+                    <div id="detail-body" class="detail-body"></div>
+
+                    <div id="detail-tags" class="detail-tags"></div>
+                </article>
+
+                <aside class="detail-sidebar">
+
+                    <div id="detail-stats-widget" class="sidebar-widget">
+                        <h4 class="sidebar-widget-title">Statistik Pertandingan</h4>
+                        <div id="detail-stats-box" class="stats-box"></div>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <h4 class="sidebar-widget-title">Berita Terkait</h4>
+                        <div id="detail-related-list"></div>
+                    </div>
+
+                </aside>
+            </div>
+
+        </section>
+
+        <section id="page-home" class="page-section active fade-in">
+
+            <div class="hero-banner" onclick="openDetail('opini-top50')">
+                <img src="laureus.webp" alt="Hero Banner">
+                <div class="hero-overlay"></div>
+                <div class="hero-badge">Sorotan Utama</div>
+                <div class="hero-content">
+                    <span class="hero-tag">Peringkat Eksklusif</span>
+                    <h1 class="hero-title">PERINGKAT: 50 PEMAIN TERBAIK DUNIA DI SELURUH CABANG OLAHRAGA MUSIM INI</h1>
+                    <p class="hero-desc">Kami merangkum atlet sepak bola, pebasket, pebalap, dan bintang badminton dengan pengaruh terbesar sepanjang turnamen global tahun ini.</p>
+                    <span class="hero-cta">
+                        Baca Analisis Lengkap
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                    </span>
+                </div>
+            </div>
+
+            <div>
+                <div class="section-heading">
+                    <h3 class="section-title">
+                        <span class="section-title-bar"></span>
+                        Berita Terbaru
+                    </h3>
+                    <span class="section-subtitle">Diperbarui setiap menit</span>
+                </div>
+                <div class="news-grid" style="margin-top:1rem">
+                    <div class="news-card" onclick="openDetail('nba-final-game7')">
+                        <div>
+                            <div class="news-card-img-wrap"><img src="okc.webp" alt="Basket"></div>
+                            <span class="news-card-tag tag-sky">Basket • NBA</span>
+                            <h4 class="news-card-title">Juara Bertahan Kunci Tiket Final NBA Setelah Laga Sengit 7 Game</h4>
+                            <p class="news-card-desc">Tembakan tiga angka penentu di detik terakhir pertandingan membawa sukacita luar biasa bagi fans setia tuan rumah.</p>
+                        </div>
+                        <span class="news-card-time">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            2 jam yang lalu
+                        </span>
+                    </div>
+                    <div class="news-card" onclick="openDetail('indonesia-open-ganda')">
+                        <div>
+                            <div class="news-card-img-wrap"><img src="ganda.jpg" alt="Badminton"></div>
+                            <span class="news-card-tag tag-green">Badminton • Indonesia Open</span>
+                            <h4 class="news-card-title">Ganda Putra Indonesia Juara Umum Indonesia Open 2026</h4>
+                            <p class="news-card-desc">Melalui drama rubber game berdurasi 74 menit, Indonesia berhasil naik ke podium tertinggi turnamen tahun ini.</p>
+                        </div>
+                        <span class="news-card-time">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            4 jam yang lalu
+                        </span>
+                    </div>
+                    <div class="news-card" onclick="openDetail('pitstop-dramatis')">
+                        <div>
+                            <div class="news-card-img-wrap"><img src="f1.webp" alt="Mobil Balap"></div>
+                            <span class="news-card-tag tag-red">Motorsport • Formula 1</span>
+                            <h4 class="news-card-title">Siasat Cerdik Pit Stop Membuahkan Kemenangan Dramatis Tim Biru</h4>
+                            <p class="news-card-desc">Keputusan krusial mengganti ban basah tepat sebelum rintik hujan turun merubah nasib tim di kualifikasi GP Monako.</p>
+                        </div>
+                        <span class="news-card-time">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            5 jam yang lalu
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-bola" class="page-section fade-in">
+            <div class="channel-heading">
+                <div>
+                    <h2 class="channel-title">Kanal Sepak Bola</h2>
+                    <p class="channel-desc">Analisis taktik, transfer pemain, dan kejuaraan akbar internasional</p>
+                </div>
+                <div class="filter-tabs">
+                    <button onclick="filterSoccer('semua')"         id="btn-soccer-semua"         class="filter-tab active">Semua</button>
+                    <button onclick="filterSoccer('nasional')"      id="btn-soccer-nasional"      class="filter-tab">Nasional</button>
+                    <button onclick="filterSoccer('internasional')" id="btn-soccer-internasional" class="filter-tab">Internasional</button>
+                </div>
+            </div>
+
+            <div class="hero-banner" onclick="openDetail('madrid-champions')" data-cat="internasional">
+                <img src="madrid.jpg" alt="Final Champions">
+                <div class="hero-overlay"></div>
+                <div class="hero-badge">Berita Utama</div>
+                <div class="hero-content">
+                    <span class="hero-tag">Liga Champions UEFA</span>
+                    <h2 class="hero-title">DRAMA ADU PENALTI BAWA MADRID KE FINAL: MALAM YANG TAK TERLUPAKAN DI BERNABEU</h2>
+                    <p class="hero-desc">Lima penalti sempurna mengantar Los Blancos melaju ke partai puncak untuk kali ketiga berturut-turut musim ini.</p>
+                    <span class="hero-read-more">Baca Selengkapnya →</span>
+                </div>
+            </div>
+
+            <div class="news-grid" id="soccer-news-grid">
+                <div data-cat="internasional" class="soccer-card news-card" onclick="openDetail('bintang-madrid')">
+                    <div>
+                        <div class="news-card-img-wrap"><img src="guler.webp" alt="Liga Spanyol"></div>
+                        <span class="news-card-tag tag-brand">Liga Spanyol</span>
+                        <h4 class="news-card-title">Bintang Madrid Cetak Gol Spektakuler Jarak Jauh Kunci Gelar Juara</h4>
+                        <p class="news-card-desc">Tendangan melengkung akurat dari luar kotak pinalti menyasar sudut kanan atas gawang.</p>
+                    </div>
+                    <span class="news-card-time">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        3 hari yang lalu
+                    </span>
+                </div>
+                <div data-cat="nasional" class="soccer-card news-card" onclick="openDetail('timnas-latihan')">
+                    <div>
+                        <div class="news-card-img-wrap"><img src="timnas.jpg" alt="Timnas"></div>
+                        <span class="news-card-tag tag-brand">Tim Nasional</span>
+                        <h4 class="news-card-title">Pemusatan Latihan Nasional Dimulai Demi Kualifikasi Piala Dunia Mendatang</h4>
+                        <p class="news-card-desc">25 penggawa lokal dan luar negeri resmi bergabung di pusat pelatihan Jakarta.</p>
+                    </div>
+                    <span class="news-card-time">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        2 hari yang lalu
+                    </span>
+                </div>
+                <div data-cat="internasional" class="soccer-card news-card" onclick="openDetail('pelatih-jerman')">
+                    <div>
+                        <div class="news-card-img-wrap"><img src="flick.webp" alt="Liga Champions"></div>
+                        <span class="news-card-tag tag-brand">Liga Champions</span>
+                        <h4 class="news-card-title">Persiapan Matang Sang Pelatih Jerman Jelang Laga Final Eropa Terbesar</h4>
+                        <p class="news-card-desc">Mereka melaju ke partai final dengan rekor tak terkalahkan di babak penyisihan grup.</p>
+                    </div>
+                    <span class="news-card-time">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        1 hari yang lalu
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-basket" class="page-section fade-in">
+            <div class="channel-heading sky">
+                <div>
+                    <h2 class="channel-title">Dunia Basket</h2>
+                    <p class="channel-desc">Liputan penuh laga basket domestik dan kejuaraan NBA</p>
+                </div>
+            </div>
+
+            <div class="hero-banner" onclick="openDetail('nba-final-game7')">
+                <img src="okc.webp" alt="NBA Finals">
+                <div class="hero-overlay"></div>
+                <div class="hero-badge sky">Berita Utama</div>
+                <div class="hero-content">
+                    <span class="hero-tag sky">NBA Playoffs 2026</span>
+                    <h2 class="hero-title">JUARA BERTAHAN KUNCI TIKET FINAL NBA SETELAH LAGA SENGIT 7 GAME</h2>
+                    <p class="hero-desc">Tembakan tiga angka penentu di detik terakhir membawa sukacita luar biasa bagi fans setia tuan rumah.</p>
+                    <span class="hero-read-more">Baca Selengkapnya →</span>
+                </div>
+            </div>
+
+            <div class="sidebar-layout">
+                <div class="sidebar-main sidebar-col-2">
+                    <div class="news-card" onclick="openDetail('nba-allstar')" style="cursor:pointer">
+                        <img src="star.webp" alt="NBA All Star" style="height:10rem;width:100%;object-fit:cover;border-radius:0.5rem;margin-bottom:0.75rem">
+                        <span class="news-card-tag tag-sky">NBA Global</span>
+                        <h4 class="news-card-title">Pertunjukan Fantastis Tim Timur Menangi Laga Tahunan All-Star</h4>
+                        <p class="news-card-desc">Pesta dunk dan hujan tembakan tiga angka yang menghibur puluhan ribu penonton langsung.</p>
+                    </div>
+                    <div class="news-card" onclick="openDetail('ibl-bandung')" style="cursor:pointer">
+                        <img src="sm.webp" alt="IBL Indonesia" style="height:10rem;width:100%;object-fit:cover;border-radius:0.5rem;margin-bottom:0.75rem">
+                        <span class="news-card-tag tag-sky">IBL Indonesia</span>
+                        <h4 class="news-card-title">Klub Kota Bandung Sukses Curi Kemenangan di Game Tandang Pertama</h4>
+                        <p class="news-card-desc">Pertahanan zona ketat dan disiplin transisi mengunci pergerakan guard import lawan.</p>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h4 class="widget-title sky">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        Polling Mingguan
+                    </h4>
+                    <p class="poll-question">Siapa pemain basket layak meraih MVP Regular Season tahun ini?</p>
+                    <div class="poll-options" id="polling-container">
+                        <button onclick="submitVote('A')" class="poll-option-btn">Option A: King James (Lakers)</button>
+                        <button onclick="submitVote('B')" class="poll-option-btn">Option B: Stephen Curry (Warriors)</button>
+                        <button onclick="submitVote('C')" class="poll-option-btn">Option C: Luka Doncic (Mavericks)</button>
+                    </div>
+                    <div class="poll-results" id="polling-result">
+                        <div class="poll-result-row">
+                            <div class="poll-result-label"><span>James</span><span id="vote-val-A">42%</span></div>
+                            <div class="poll-bar-track"><div class="poll-bar-fill sky" style="width:42%"></div></div>
+                        </div>
+                        <div class="poll-result-row">
+                            <div class="poll-result-label"><span>Curry</span><span id="vote-val-B">38%</span></div>
+                            <div class="poll-bar-track"><div class="poll-bar-fill sky2" style="width:38%"></div></div>
+                        </div>
+                        <div class="poll-result-row">
+                            <div class="poll-result-label"><span>Doncic</span><span id="vote-val-C">20%</span></div>
+                            <div class="poll-bar-track"><div class="poll-bar-fill grey" style="width:20%"></div></div>
+                        </div>
+                        <p class="poll-thanks">Terima kasih atas partisipasi Anda!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-badminton" class="page-section fade-in">
+            <div class="channel-heading green">
+                <div>
+                    <h2 class="channel-title">Lintas Bulu Tangkis</h2>
+                    <p class="channel-desc">Menyajikan prestasi gemilang atlet Indonesia di turnamen dunia</p>
+                </div>
+            </div>
+
+            <div class="hero-banner" onclick="openDetail('bwf-tunggal-putri')">
+                <img src="putri.jpg" alt="BWF Masters">
+                <div class="hero-overlay"></div>
+                <div class="hero-badge green">Berita Utama</div>
+                <div class="hero-content">
+                    <span class="hero-tag green">BWF World Tour 2026</span>
+                    <h2 class="hero-title">KEBANGKITAN TUNGGAL PUTRI INDONESIA SABET EMAS TURNAMEN BWF MASTERS</h2>
+                    <p class="hero-desc">Taktik netting tipis dan permainan net yang agresif menyulitkan pergerakan pemain kidal asal Jepang.</p>
+                    <span class="hero-read-more">Baca Selengkapnya →</span>
+                </div>
+            </div>
+
+            <div class="sidebar-layout">
+                <div class="sidebar-main">
+                    <div class="news-card" onclick="openDetail('indonesia-open-ganda')" style="cursor:pointer">
+                        <img src="ganda.jpg" alt="Badminton" style="height:12rem;width:100%;object-fit:cover;border-radius:0.5rem;margin-bottom:1rem">
+                        <span class="news-card-tag tag-green">BWF Masters</span>
+                        <h3 class="news-card-title" style="font-size:1.125rem">Ganda Putra Indonesia Juara Umum Indonesia Open 2026</h3>
+                        <p class="news-card-desc">Melalui drama rubber game berdurasi 74 menit, pasangan Indonesia berhasil naik ke podium tertinggi turnamen tahun ini.</p>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h4 class="widget-title green">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Jadwal BWF 2026
+                    </h4>
+                    <p style="font-size:0.6875rem;color:var(--text-muted);margin-bottom:0.75rem">Klik untuk melihat rincian:</p>
+                    <div class="accordion-list">
+                        <div class="accordion-item">
+                            <button onclick="toggleAccordion(1)" class="accordion-trigger" id="acc-btn-1">
+                                <span>All England Open 2026</span>
+                                <svg id="acc-icon-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div id="acc-content-1" class="accordion-content">
+                                <p><strong>Tanggal:</strong> 10 - 15 Maret 2026</p>
+                                <p><strong>Lokasi:</strong> Birmingham, Inggris</p>
+                                <p><strong>Kategori:</strong> BWF Super 1000</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button onclick="toggleAccordion(2)" class="accordion-trigger" id="acc-btn-2">
+                                <span>Malaysia Open 2026</span>
+                                <svg id="acc-icon-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div id="acc-content-2" class="accordion-content">
+                                <p><strong>Tanggal:</strong> 25 - 30 April 2026</p>
+                                <p><strong>Lokasi:</strong> Kuala Lumpur, Malaysia</p>
+                                <p><strong>Kategori:</strong> BWF Super 750</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button onclick="toggleAccordion(3)" class="accordion-trigger" id="acc-btn-3">
+                                <span>Singapore Open 2026</span>
+                                <svg id="acc-icon-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                            <div id="acc-content-3" class="accordion-content">
+                                <p><strong>Tanggal:</strong> 02 - 07 Juni 2026</p>
+                                <p><strong>Lokasi:</strong> Kallang, Singapura</p>
+                                <p><strong>Kategori:</strong> BWF Super 750</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-balap" class="page-section fade-in">
+            <div class="channel-heading red">
+                <div>
+                    <h2 class="channel-title">Balap & Otomotif</h2>
+                    <p class="channel-desc">Arena adu cepat kendaraan di aspal dan tanah: MotoGP & Formula 1</p>
+                </div>
+            </div>
+
+            <div class="hero-banner" onclick="openDetail('mercedes-silverstone')">
+                <img src="russel.webp" alt="F1">
+                <div class="hero-overlay"></div>
+                <div class="hero-badge red">Berita Utama</div>
+                <div class="hero-content">
+                    <span class="hero-tag red">Formula 1 • Grand Prix 2026</span>
+                    <h2 class="hero-title">DOMINASI RED BULL MULAI LUNTUR, MERCEDES RAIH POSISI SATU DUA DI SILVERSTONE</h2>
+                    <p class="hero-desc">Gaya mengemudi sabar di trek setengah basah membuahkan hasil luar biasa bagi duo driver Mercedes.</p>
+                    <span class="hero-read-more">Baca Selengkapnya →</span>
+                </div>
+            </div>
+
+            <div class="news-grid">
+                <div class="news-card" onclick="openDetail('motogp-mandalika')">
+                    <div>
+                        <div class="news-card-img-wrap"><img src="gp.jpg" alt="MotoGP"></div>
+                        <span class="news-card-tag tag-red">MotoGP Sirkuit</span>
+                        <h4 class="news-card-title">Perubahan Setelan Aero Winglet Berbuah Kemenangan Podium Pertama</h4>
+                        <p class="news-card-desc">Pebalap Italia sukses menahan gempuran pebalap Spanyol di Sirkuit Mandalika.</p>
+                    </div>
+                    <span class="news-card-time">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        Kemarin
+                    </span>
+                </div>
+                <div class="news-card" onclick="openDetail('pitstop-dramatis')">
+                    <div>
+                        <div class="news-card-img-wrap"><img src="f1.webp" alt="F1"></div>
+                        <span class="news-card-tag tag-red">Formula 1</span>
+                        <h4 class="news-card-title">Siasat Cerdik Pit Stop Membuahkan Kemenangan Dramatis Tim Biru</h4>
+                        <p class="news-card-desc">Keputusan mengganti ban basah tepat sebelum hujan turun merubah nasib tim di GP Monako.</p>
+                    </div>
+                    <span class="news-card-time">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        5 jam yang lalu
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-lainnya" class="page-section fade-in">
+            <div class="channel-heading purple">
+                <div>
+                    <h2 class="channel-title">Olahraga Lainnya</h2>
+                    <p class="channel-desc">Tenis, Renang, UFC, hingga E-sports</p>
+                </div>
+            </div>
+
+            <div class="hero-banner" onclick="openDetail('roland-garros-spanyol')">
+                <img src="tenis.jpeg" alt="Grand Slam">
+                <div class="hero-overlay"></div>
+                <div class="hero-badge purple">Berita Utama</div>
+                <div class="hero-content">
+                    <span class="hero-tag purple">Grand Slam • Roland Garros</span>
+                    <h2 class="hero-title">PETENIS BERBAKAT SPANYOL REBUT JUARA GRAND SLAM LAPANGAN TANAH LIAT</h2>
+                    <p class="hero-desc">Uletnya pengembalian bola baseline membuat lawannya kehabisan tenaga di set ketiga.</p>
+                    <span class="hero-read-more">Baca Selengkapnya →</span>
+                </div>
+            </div>
+
+            <div class="news-grid-2col">
+                <div class="news-card-horizontal" onclick="openDetail('roland-garros-spanyol')">
+                    <img src="tenis.jpeg" alt="Grand Slam">
+                    <div>
+                        <span class="news-card-tag tag-purple">Tenis Dunia</span>
+                        <h4 class="news-card-title" style="margin-top:0.25rem">Petenis Berbakat Spanyol Rebut Juara Grand Slam Lapangan Tanah Liat</h4>
+                        <p class="news-card-desc" style="margin-top:0.25rem">Uletnya pengembalian bola baseline membuat lawannya kehabisan tenaga.</p>
+                    </div>
+                </div>
+                <div class="news-card-horizontal" onclick="openDetail('esports-strategi')">
+                    <img src="fm.jpeg" alt="Esports">
+                    <div>
+                        <span class="news-card-tag tag-purple">E-sports</span>
+                        <h4 class="news-card-title" style="margin-top:0.25rem">Tim Indonesia Sukses Raih Gelar Juara Dunia Game Bergenre Strategi</h4>
+                        <p class="news-card-desc" style="margin-top:0.25rem">Mental tangguh dan eksekusi strategi matang di babak pamungkas membawa kemenangan manis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-opini" class="page-section fade-in">
+            <div class="channel-heading slate">
+                <div>
+                    <h2 class="channel-title">Opini & Esai</h2>
+                    <p class="channel-desc">Analisis tajam dan berbobot dari jurnalis senior olahraga kami</p>
+                </div>
+                <div class="article-font-controls">
+                    <span class="font-size-label">Ukuran Huruf:</span>
+                    <button onclick="changeFontSize('small')"  id="btn-font-s" class="font-size-btn">A-</button>
+                    <button onclick="changeFontSize('normal')" id="btn-font-n" class="font-size-btn active">Normal</button>
+                    <button onclick="changeFontSize('large')"  id="btn-font-l" class="font-size-btn">A+</button>
+                </div>
+            </div>
+
+            <div class="hero-banner" onclick="openDetail('opini-top50')">
+                <img src="laureus.webp" alt="Opini">
+                <div class="hero-overlay"></div>
+                <div class="hero-badge slate">Kolom Editorial</div>
+                <div class="hero-content">
+                    <span class="hero-tag slate">Opini • Andi Wijaya</span>
+                    <h2 class="hero-title">PERINGKAT: 50 PEMAIN TERBAIK DUNIA DI SELURUH CABANG OLAHRAGA MUSIM INI</h2>
+                    <p class="hero-desc">Kami merangkum atlet terbaik dari berbagai cabang dengan pengaruh terbesar sepanjang turnamen global tahun ini.</p>
+                </div>
+            </div>
+
+            <div class="article-card" onclick="openDetail('opini-atlet-dini')" style="cursor:pointer">
+                <div class="article-header">
+                    <span class="article-eyebrow">Kolom Editorial Mingguan</span>
+                    <h3 class="article-title">INVESTASI ATLET USIA DINI: KUNCI UTAMA MERAIH PRESTASI OLAHRAGA BERKELANJUTAN</h3>
+                    <div class="article-meta">
+                        <span>Ditulis oleh: <strong>Andi Wijaya</strong> (Redaktur Senior)</span>
+                        <span>•</span>
+                        <span>26 Mei 2026</span>
+                    </div>
+                </div>
+                <img src="laureus.webp" alt="Latihan Fisik" class="article-img">
+                <div id="opinion-article-text" class="article-body text-normal">
+                    <p>Meraih podium juara di kancah internasional adalah dambaan setiap bangsa. Namun, realita membuktikan bahwa jalan menuju kejayaan tidak bisa dibangun secara instan melalui program naturalisasi atlet kilat atau sekadar pemusatan latihan berdurasi beberapa pekan menjelang kejuaraan.</p>
+                    <p>Negara-negara yang mendominasi perolehan medali emas di Olimpiade, seperti Tiongkok, Amerika Serikat, dan Jerman, memiliki kesamaan mendasar: sistem kurikulum olahraga sekolah dasar terstruktur rapi. Mereka menanamkan kecintaan olahraga sejak belia, mengasah bakat alami anak, dan menyediakan fasilitas latihan berstandar baik.</p>
+                    <p style="color:var(--brand-500);font-weight:700;font-size:0.75rem;margin-top:0.75rem">Klik untuk membaca artikel lengkap →</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-tentang" class="page-section fade-in">
+            <div class="channel-heading slate">
+                <div>
+                    <h2 class="channel-title">Tentang Redaksi</h2>
+                    <p class="channel-desc">Siapa kami dan bagaimana mengirimkan kontribusi</p>
+                </div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>VISI KAMI</h3>
+                    <p><strong>SportsBlue</strong> didirikan sebagai media berita independen yang fokus menyajikan fakta, hasil turnamen, analisis mendalam, serta ulasan olahraga yang berimbang, akurat, dan tepercaya untuk pemirsa di Indonesia.</p>
+                    <p>Kami merancang website ini secara statis, hemat kuota internet, serta bebas akses tanpa perlu registrasi akun atau login.</p>
+                    <div class="address-box">
+                        <h4>ALAMAT REDAKSI:</h4>
+                        <p>Gedung Blue Media Lt. 4, Gading Serpong, Tangerang, Banten.</p>
+                        <p><strong>Email:</strong> redaksi@sportsblue.co.id</p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h3 class="contact-card-title">Hubungi Kami / Kirim Masukan</h3>
+                    <p class="contact-card-hint">Saran, kritik konstruktif, maupun koreksi tulisan sangat kami butuhkan.</p>
+                    <form id="contact-form" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label">Nama Pengirim <span class="required">*</span></label>
+                            <input type="text" id="form-nama" class="form-input" placeholder="Nama lengkap Anda..." required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email <span class="required">*</span></label>
+                            <input type="email" id="form-email" class="form-input" placeholder="contoh: budi@gmail.com" required>
+                            <p id="email-error" class="email-error">Mohon masukkan format email yang valid!</p>
+                        </div>
+                        <div class="form-group">
+                            <div class="char-counter-row">
+                                <label class="form-label" style="margin-bottom:0">Tulis Saran Anda <span class="required">*</span></label>
+                                <span class="char-counter"><span id="char-count">0</span> / 200 karakter</span>
+                            </div>
+                            <textarea id="form-pesan" rows="3" oninput="updateCharCount()" maxlength="200" class="form-textarea" placeholder="Tulis masukan di sini..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            Kirim Saran Redaksi
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </div></main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-inner">
+            <div>
+                <p class="footer-copy">© 2026 SportsBlue Indonesia. Seluruh hak cipta dilindungi.</p>
+            </div>
+            <div class="footer-links">
+                <button onclick="switchPage('tentang')">Tentang Kami</button>
+                <span class="footer-dot">•</span>
+                <button onclick="switchPage('tentang')">Kontak</button>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div id="custom-modal" class="modal-overlay">
+    <div class="modal-box fade-in">
+        <div class="modal-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div>
+            <h4 class="modal-title">Pesan Terkirim!</h4>
+            <p class="modal-msg">Terima kasih <strong id="user-display-name"></strong>, masukan Anda telah kami terima.</p>
+        </div>
+        <button onclick="closeModal()" class="modal-close-btn">Tutup Jendela</button>
+    </div>
+</div>
+
+<script src="home.js"></script>
+</body>
+</html>
